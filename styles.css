@@ -593,6 +593,21 @@ html[lang="ar"] .lang-btn {
   font-stretch: 100%;
 }
 
+/* Second row: the wordmarks of the projects, all standing on one baseline */
+.marquee-marks {
+  display: flex;
+  width: max-content;
+  align-items: flex-end;
+  margin-top: clamp(20px, 2.6vw, 38px);
+  animation: marquee 80s linear infinite reverse;
+}
+.marquee-marks img {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: calc(clamp(24px, 2.9vw, 42px) * var(--k, 1));
+  margin-right: clamp(44px, 6vw, 96px);
+}
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
