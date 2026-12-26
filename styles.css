@@ -352,9 +352,12 @@ html[lang="ar"] .lang-btn {
   color: #fff;
 }
 .reel video {
+  /* one pixel past every edge, so the dark box never shows as a hairline beside light shots */
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(100% + 2px);
+  max-width: none;
+  height: calc(100% + 2px);
+  margin: -1px;
   object-fit: cover;
 }
 
