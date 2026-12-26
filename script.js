@@ -21,9 +21,11 @@
   // On phones the name stacks on two lines and spans this share of the width.
   // Arabic letters are narrower, so the Arabic name takes less width.
   var HERO_WIDTH = { en: 0.8, ar: 0.5 };
+  // The name is shown at this share of the fitted size (30% smaller)
+  var HERO_SCALE = 0.7;
 
   // How far the statement's longest line reaches from the name's start edge,
-  // so the name can end exactly where that line ends ("…I build the").
+  // so the name is measured against where that line ends ("…I build the").
   function statementReach() {
     if (!heroStatement || window.innerWidth <= 820) return 0;
     var range = document.createRange();
@@ -53,8 +55,8 @@
       if (currentLang() === "ar" && heroStatement && window.innerWidth > 820) {
         size = Math.min(size, parseFloat(getComputedStyle(heroStatement).fontSize) * 2.1);
       }
-      heroName.style.fontSize = size + "px";
-      // Other display type (e.g. "Selected Work") is sized from the name
+      heroName.style.fontSize = size * HERO_SCALE + "px";
+      // Other display type (e.g. "Selected Work") is sized from the full fitted size
       root.style.setProperty("--hero-size", size + "px");
     }
   }

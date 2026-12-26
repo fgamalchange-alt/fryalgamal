@@ -311,7 +311,7 @@ html[lang="ar"] .lang-btn {
 .hero-side .link-arrow { color: var(--ink); }
 
 .hero-name {
-  font-size: 12vw; /* refined by script.js to 80% of the page width */
+  font-size: 8.4vw; /* refined by script.js */
   font-weight: 700;
   font-stretch: 125%;
   line-height: 0.8;
@@ -433,7 +433,7 @@ html[lang="ar"] .lang-btn {
 }
 
 .section-title {
-  /* half the size of the hero name (script.js sets --hero-size) */
+  /* half the fitted hero size (script.js sets --hero-size) */
   font-size: calc(var(--hero-size, clamp(72px, 12vw, 192px)) * 0.5);
   font-weight: 600;
   font-stretch: 125%;
